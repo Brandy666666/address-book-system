@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>通讯录管理系统</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-address-book"></i> 通讯录管理系统</h1>
+            <div class="header-actions">
+                <button id="addContactBtn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> 添加联系人
+                </button>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索联系人...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="import-export">
+                    <button id="exportBtn" class="btn btn-secondary">
+                        <i class="fas fa-download"></i> 导出
+                    </button>
+                    <label for="importFile" class="btn btn-secondary">
+                        <i class="fas fa-upload"></i> 导入
+                        <input type="file" id="importFile" accept=".xlsx" style="display: none;">
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="filters">
+                    <h3><i class="fas fa-filter"></i> 筛选</h3>
+                    <div class="filter-options">
+                        <button class="filter-btn active" data-filter="all">全部联系人</button>
+                        <button class="filter-btn" data-filter="favorite">
+                            <i class="fas fa-star"></i> 收藏联系人
+                        </button>
+                    </div>
+                    <div class="stats">
+                        <h3><i class="fas fa-chart-bar"></i> 统计</h3>
+                        <p>总联系人: <span id="totalContacts">0</span></p>
+                        <p>收藏联系人: <span id="favoriteContacts">0</span></p>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="contact-list-container">
+                <h2><i class="fas fa-users"></i> 联系人列表</h2>
+                <div class="contact-list" id="contactList">
+                    <!-- 联系人将通过JavaScript动态加载 -->
+                    <div class="empty-state">
+                        <i class="fas fa-address-book fa-3x"></i>
+                        <p>暂无联系人，点击"添加联系人"开始</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 添加/编辑联系人模态框 -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">添加联系人</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="contactForm">
+                    <input type="hidden" id="contactId">
+
+                    <div class="form-group">
+                        <label for="name">姓名 *</label>
+                        <input type="text" id="name" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company">公司</label>
+                            <input type="text" id="company">
+                        </div>
+                        <div class="form-group">
+                            <label for="position">职位</label>
+                            <input type="text" id="position">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">备注</label>
+                        <textarea id="notes" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-header">
+                            <label>联系方式</label>
+                            <button type="button" id="addMethodBtn" class="btn btn-sm">
+                                <i class="fas fa-plus"></i> 添加联系方式
+                            </button>
+                        </div>
+                        <div id="contactMethods">
+                            <!-- 联系方式将通过JavaScript动态添加 -->
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="isFavorite">
+                            <i class="far fa-star"></i> 收藏此联系人
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary close-form">取消</button>
+                        <button type="submit" class="btn btn-primary">保存</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 确认删除模态框 -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h2>确认删除</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>确定要删除这个联系人吗？此操作无法撤销。</p>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary cancel-delete">取消</button>
+                    <button type="button" class="btn btn-danger confirm-delete">删除</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
